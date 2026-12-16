@@ -1,0 +1,44 @@
+== Setup ==
+[09:00:00] agents: researcher, writer (lead), reviewer
+[09:00:00] workers: steady (rank 1), spare (rank 2); the hop cap for the group is 3
+
+== 1. A group chat: hand-offs and the hop pause ==
+[09:00:00] human: Draft a short post about our new cold brew kit.
+[09:00:00] nobody was named, so the lead (writer) is queued
+[09:00:00] worker spare: nothing to claim (steady is the better live place, and the grace period has not passed)
+[09:00:00] worker steady: turn 1 for writer, attempt 1, done
+[09:00:02]   writer: Here is a first draft of the cold brew post. @researcher can you check the claims?
+[09:00:02] worker steady: turn 2 for researcher, attempt 1, done
+[09:00:04]   researcher: Checked: the 12 hour steep and the 2 to 1 ratio hold up. @reviewer please read it for tone.
+[09:00:04] worker steady: turn 3 for reviewer, attempt 1, done
+[09:00:06]   reviewer: Tone is warm and clear. @writer please soften the second line.
+[09:00:06] chat paused: hops; still waiting to speak: writer
+[09:00:06] worker steady asks for work: nothing, because the chat is paused
+[09:00:06] human presses Continue
+[09:00:06] worker steady: turn 4 for writer, attempt 1, done
+[09:00:08]   writer: Revised draft with the second line softened. Ready to publish.
+[09:00:08] paused: no; waiting: nobody, the reply named no one, so the exchange ends
+
+== 2. A killed worker and recovery ==
+[09:00:08] human (direct chat with reviewer): Is the headline too long?
+[09:00:08] worker steady claims turn 5, holds a 60s lease, then is killed before it can report
+[09:00:38] 30s later: the lease has not expired, so the sweep leaves it alone
+[09:00:38] sweep: requeued 0
+[09:01:09] sweep after expiry: requeued turn 5; runners marked down: none
+[09:01:09] turn 5 error note: lease lapsed: steady went quiet during attempt 1 of 3
+[09:01:09] worker spare: turn 5, attempt 2, done
+[09:01:09]   reviewer: The headline is fine at seven words.
+
+== 3. A tool: denied, requested, granted, approved ==
+[09:01:09] human: Please email the final copy to the editor.
+[09:01:09]   reviewer: Sending the final copy to the editor. | [email.send: reviewer has no grant for email.send; file an access request and a human can accept it]
+[09:01:09] reviewer files access request 1 for email.send
+[09:01:09] human accepts the request, so a live grant now exists
+[09:01:09] human: Please email the final copy to the editor, thanks.
+[09:01:10]   reviewer: Sending the final copy to the editor. | [email.send: waiting for approval card 1]
+[09:01:10] approval card 1 is pending: email.send to editor@example.com; nothing has been sent
+[09:01:10] human approves: email to editor@example.com recorded in the outbox
+[09:01:10] a second decision changes nothing (changed: false)
+
+== Queue at the end ==
+[09:01:10] queued 0, leased 0, done 7, failed 0

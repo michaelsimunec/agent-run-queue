@@ -1,0 +1,19 @@
+{
+  "name": "agent-run-queue",
+  "version": "0.1.0",
+  "description": "A durable run queue for named AI agents: leases, heartbeats, crash recovery, group chat limits, tool grants and a confined workspace.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "test": "node --test \"test/**/*.test.ts\"",
+    "typecheck": "tsc --noEmit",
+    "demo": "node examples/demo.ts"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "typescript": "7.0.2"
+  }
+}
