@@ -36,36 +36,27 @@ So every turn was made a row in a database. A row has a state, an owner and a le
 ---
 config:
   flowchart:
-    wrappingWidth: 260
+    wrappingWidth: 300
 ---
-flowchart LR
-    subgraph Life["A turn's life"]
-        direction LR
-        ENQ(["Enqueued"]) ==> CLAIM{{"Claim: one conditional update"}}
-        CLAIM ==> LEASE["Leased, attempt n"]
-        LEASE ==>|"heartbeats extend the lease"| LEASE
-        LEASE ==>|holder reports| DONE(["Done"])
-    end
-    subgraph Recovery["When something goes wrong"]
-        direction LR
-        SWEEP{{"Sweep: lease expired"}}
-        RQ["Requeued with a note"]
-        FAILED(["Failed, chat paused"])
-        SWEEP ==>|attempts left| RQ
-        SWEEP -->|none left| FAILED
-    end
-    LEASE -.->|"holder error, attempts left"| RQ
-    LEASE -.->|"holder error, final or last attempt"| FAILED
-    LEASE -.->|"no heartbeat"| SWEEP
-    RQ -.->|"claimable again"| CLAIM
-    DB[("runs table")] -.-> CLAIM
+flowchart TB
+    ENQ(["Turn enqueued"]) ==> CLAIM{{"Claim: one conditional update, one winner"}}
+    CLAIM ==> LEASE["Leased to a worker, attempt n"]
+    LEASE -.->|heartbeats extend it| LEASE
+    LEASE ==>|holder reports| DONE(["Done"])
 
-    style Life fill:transparent,stroke:#8b949e,stroke-dasharray:4 3
-    style Recovery fill:transparent,stroke:#8b949e,stroke-dasharray:4 3
+    LEASE -->|no heartbeat| SWEEP{{"Sweep: lease expired"}}
+    LEASE -->|holder error| RETRY{{"Attempts left?"}}
+    SWEEP --> RETRY
+    RETRY -->|yes| RQ["Requeued with a note"]
+    RETRY -->|"no, or a final error"| FAILED(["Failed, chat paused"])
+    RQ -.->|claimable again| CLAIM
+
     classDef key stroke:#0969da,stroke-width:3px
     classDef out fill:#1a7f37,stroke:#1a7f37,color:#ffffff
+    classDef bad fill:#6e7781,stroke:#6e7781,color:#ffffff
     class CLAIM key
     class DONE out
+    class FAILED bad
 ```
 
 1. Enqueue. A human message in a direct chat creates one turn. The agent's settings (needed capabilities, a pinned or preferred runner, whether its turns write) are copied into the turn at that moment, so a later change does not move a turn already waiting. A turn started by a schedule is marked unattended and never gets the largest model label.
