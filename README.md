@@ -8,21 +8,7 @@ It is a pattern repo, not a product. The agents (researcher, writer, reviewer), 
 
 A scripted run (`npm run demo`, full transcript in [`examples/demo-output.txt`](examples/demo-output.txt)): three agents in a group, two workers, the hop pause, and a worker killed in the middle of a turn.
 
-```
-[09:00:00] human: Draft a short post about our new cold brew kit.
-[09:00:00] nobody was named, so the lead (writer) is queued
-[09:00:00] worker steady: turn 1 for writer, attempt 1, done
-[09:00:02]   writer: Here is a first draft of the cold brew post. @researcher can you check the claims?
-[09:00:04]   researcher: Checked: the 12 hour steep and the 2 to 1 ratio hold up. @reviewer please read it for tone.
-[09:00:06]   reviewer: Tone is warm and clear. @writer please soften the second line.
-[09:00:06] chat paused: hops; still waiting to speak: writer
-[09:00:06] human presses Continue
-...
-[09:00:08] worker steady claims turn 5, holds a 60s lease, then is killed before it can report
-[09:01:09] sweep after expiry: requeued turn 5; runners marked down: none
-[09:01:09] turn 5 error note: lease lapsed: steady went quiet during attempt 1 of 3
-[09:01:09] worker spare: turn 5, attempt 2, done
-```
+![The demo: three agents hand off in a group chat, the hop cap pauses it, and a killed worker's turn is recovered by the sweep](examples/demo.png)
 
 ## Why a durable queue for agents
 
