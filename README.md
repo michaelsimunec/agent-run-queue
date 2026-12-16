@@ -1,6 +1,6 @@
 # agent-run-queue
 
-![node](https://img.shields.io/badge/node-22.18%2B-339933) ![typescript](https://img.shields.io/badge/typescript-7-3178c6) ![licence](https://img.shields.io/badge/licence-MIT-blue) ![tests](https://img.shields.io/badge/tests-100%20passing-brightgreen) ![runtime deps](https://img.shields.io/badge/runtime%20dependencies-0-lightgrey) ![no key](https://img.shields.io/badge/API%20key-not%20needed-lightgrey)
+[![tests](https://github.com/michaelsimunec/agent-run-queue/actions/workflows/tests.yml/badge.svg)](https://github.com/michaelsimunec/agent-run-queue/actions/workflows/tests.yml) ![node](https://img.shields.io/badge/node-22.18%2B-339933) ![typescript](https://img.shields.io/badge/typescript-7-3178c6) ![licence](https://img.shields.io/badge/licence-MIT-blue) ![runtime deps](https://img.shields.io/badge/runtime%20dependencies-0-lightgrey) ![no key](https://img.shields.io/badge/API%20key-not%20needed-lightgrey)
 
 A small TypeScript library and command line that lets several named AI agents talk with one person, in one-to-one chats and in group chats, with every agent turn going through a durable queue. Workers claim turns, hold them under a time-limited lease and report back. The queue survives a crash, retries a bounded number of times, never lets two workers run the same turn, and stops a group of agents that would otherwise answer each other forever. Agents can only use the tools they were granted, and only write inside their own folder.
 
